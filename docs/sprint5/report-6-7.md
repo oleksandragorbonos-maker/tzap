@@ -6,7 +6,7 @@
 
 | Тип | Кількість | Де |
 |---|---|---|
-| JUnit тест-методи (бізнес-логіка модуля) | **48** (142 запуски Surefire) | `qa-shopline/src/test/java/ua/kpi/tzyapz/shopline/*Test.java` |
+| JUnit тест-методи (бізнес-логіка модуля) | **48** (140 запусків Surefire; разом з `ExampleTest` — 142) | `qa-shopline/src/test/java/ua/kpi/tzyapz/shopline/*Test.java` |
 | UI-сценарії Selenium WebDriver (`@Tag("ui")`) | **6** | `qa-shopline/src/test/java/ua/kpi/tzyapz/shopline/ui/*UiTest.java` |
 | Сценарії Selenium IDE (`.side`) + Java-експорт | 2 | `docs/sprint4/selenium-ide/` |
 
@@ -28,7 +28,7 @@ mvn -B clean test                                   # 48 юніт-тестів (
 mvn -B test -DexcludedGroups=none -Dtest="*UiTest"  # 6 UI-сценаріїв на demo (потрібен Chrome)
 ```
 
-Середовище: JDK Eclipse Temurin 17, Apache Maven 3.9, Chrome 120+; demo `https://practicesoftwaretesting.com`.
+Середовище: JDK Eclipse Temurin 17, Apache Maven 3.9, Chrome 156; demo `https://practicesoftwaretesting.com`.
 
 ## 6.4. Результати на v1
 
