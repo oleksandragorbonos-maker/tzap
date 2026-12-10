@@ -25,16 +25,16 @@
 | 13 | Метрики якості: формули, підставлені числа, інтерпретація (розділ 8 звіту) | ТА | Дрєпіна Анастасія | 5 | 2 | 30.11 | готово | [SCRUM-164](https://breakyshort.atlassian.net/browse/SCRUM-164) | КТ |
 | 14 | Перевірка узгодженості чисел між журналом, трекером, матрицею і звітом | ТА | Дрєпіна Анастасія | 3 | 0,5 | 01.12 | готово | [SCRUM-165](https://breakyshort.atlassian.net/browse/SCRUM-165) | СМ |
 | 15 | Підготуватись до бліцу: матриця і метрики | ТА | Дрєпіна Анастасія | 2 | 1 | 02.12 | скасовано | [SCRUM-181](https://breakyshort.atlassian.net/browse/SCRUM-181) | — |
-| 16 | Зберегти «до»: скопіювати Surefire v1 у `docs/sprint5/surefire-v1/` | ІТ | Коротка Ксенія | 1 | — | 23.11 | готово | [SCRUM-166](https://breakyshort.atlassian.net/browse/SCRUM-166) | СМ |
-| 17 | Прогін JUnit на модулі v2 і збереження Surefire v2 | ІТ | Коротка Ксенія | 4 | — | 25.11 | готово | [SCRUM-167](https://breakyshort.atlassian.net/browse/SCRUM-167) | КТ |
-| 18 | Порівняти Surefire v1 і v2 по кожному тесту, а не за підсумком | ІТ | Коротка Ксенія | 4 | — | 26.11 | готово | [SCRUM-168](https://breakyshort.atlassian.net/browse/SCRUM-168) | КТ |
-| 19 | Перевиконати 18 ручних кейсів (автори — Горбонос О. і Тимчак А.) | ІТ | Коротка Ксенія | 5 | — | 26.11 | готово | [SCRUM-169](https://breakyshort.atlassian.net/browse/SCRUM-169) | — |
-| 20 | Журнал регресії `regression-log.xlsx` + аркуш «Підсумок» | ІТ | Коротка Ксенія | 8 | — | 27.11 | готово | [SCRUM-170](https://breakyshort.atlassian.net/browse/SCRUM-170) | КТ |
-| 21 | Верифікувати 9 дефектів модуля: Closed (verified) або Reopened з коментарем | ІТ | Коротка Ксенія | 4 | — | 27.11 | готово | [SCRUM-171](https://breakyshort.atlassian.net/browse/SCRUM-171) | КТ |
-| 22 | Повторно перевірити 16 дефектів demo і закрити ті, що не відтворюються | ІТ | Коротка Ксенія | 5 | — | 27.11 | готово | [SCRUM-172](https://breakyshort.atlassian.net/browse/SCRUM-172) | КТ |
-| 23 | Звіт про регресійний дефект BL-60 (`defects-regression.md` + Issue у трекері) | ІТ | Коротка Ксенія | 2 | — | 28.11 | готово | [SCRUM-173](https://breakyshort.atlassian.net/browse/SCRUM-173) | КТ |
-| 24 | Розділи 6–7 звіту і живий запуск `mvn test` на захисті | ІТ | Коротка Ксенія | 5 | — | 30.11 | готово | [SCRUM-174](https://breakyshort.atlassian.net/browse/SCRUM-174) | СМ |
-| 25 | Підготуватись до бліцу: регресія і статуси дефектів | ІТ | Коротка Ксенія | 2 | — | 02.12 | скасовано | [SCRUM-182](https://breakyshort.atlassian.net/browse/SCRUM-182) | — |
+| 16 | Зберегти «до»: скопіювати Surefire v1 у `docs/sprint5/surefire-v1/` | ІТ | Коротка Ксенія | 1 | 0,5 | 23.11 | готово | [SCRUM-166](https://breakyshort.atlassian.net/browse/SCRUM-166) | СМ |
+| 17 | Прогін JUnit на модулі v2 і збереження Surefire v2 | ІТ | Коротка Ксенія | 4 | 1,5 | 25.11 | готово | [SCRUM-167](https://breakyshort.atlassian.net/browse/SCRUM-167) | КТ |
+| 18 | Порівняти Surefire v1 і v2 по кожному тесту, а не за підсумком | ІТ | Коротка Ксенія | 4 | 2 | 26.11 | готово | [SCRUM-168](https://breakyshort.atlassian.net/browse/SCRUM-168) | КТ |
+| 19 | Перевиконати 18 ручних кейсів (автори — Горбонос О. і Тимчак А.) | ІТ | Коротка Ксенія | 5 | 4 | 26.11 | готово | [SCRUM-169](https://breakyshort.atlassian.net/browse/SCRUM-169) | — |
+| 20 | Журнал регресії `regression-log.xlsx` + аркуш «Підсумок» | ІТ | Коротка Ксенія | 8 | 4 | 27.11 | готово | [SCRUM-170](https://breakyshort.atlassian.net/browse/SCRUM-170) | КТ |
+| 21 | Верифікувати 9 дефектів модуля: Closed (verified) або Reopened з коментарем | ІТ | Коротка Ксенія | 4 | 1,5 | 27.11 | готово | [SCRUM-171](https://breakyshort.atlassian.net/browse/SCRUM-171) | КТ |
+| 22 | Повторно перевірити 16 дефектів demo і закрити ті, що не відтворюються | ІТ | Коротка Ксенія | 5 | 2,5 | 27.11 | готово | [SCRUM-172](https://breakyshort.atlassian.net/browse/SCRUM-172) | КТ |
+| 23 | Звіт про регресійний дефект BL-60 (`defects-regression.md` + Issue у трекері) | ІТ | Коротка Ксенія | 2 | 1,5 | 28.11 | готово | [SCRUM-173](https://breakyshort.atlassian.net/browse/SCRUM-173) | КТ |
+| 24 | Розділи 6–7 звіту і живий запуск `mvn test` на захисті | ІТ | Коротка Ксенія | 5 | 3 | 30.11 | готово | [SCRUM-174](https://breakyshort.atlassian.net/browse/SCRUM-174) | СМ |
+| 25 | Підготуватись до бліцу: регресія і статуси дефектів | ІТ | Коротка Ксенія | 2 | 0,5 | 02.12 | скасовано | [SCRUM-182](https://breakyshort.atlassian.net/browse/SCRUM-182) | — |
 | 26 | Оновити статут: роли С5 з обґрунтуванням, підписи, README на С5 | СМ | Горбонос Олександра | 2 | 2 | 23.11 | готово | [SCRUM-175](https://breakyshort.atlassian.net/browse/SCRUM-175) | КТ |
 | 27 | Таблиця задач `docs/sprint5/tasks.md`, ведення дошки Jira і standup | СМ | Горбонос Олександра | 4 | 4 | 02.12 | в роботі | [SCRUM-176](https://breakyshort.atlassian.net/browse/SCRUM-176) | КТ |
 | 28 | Рецензія звіту на повноту 9 розділів і відповідність DoD (`review-checklist.md`) | СМ | Горбонос Олександра | 6 | 6 | 01.12 | готово | [SCRUM-177](https://breakyshort.atlassian.net/browse/SCRUM-177) | КТ |
@@ -45,7 +45,7 @@
 
 Статуси: заплановано → в роботі → на рецензії → готово; **скасовано** — задачу закрито в Jira без виконання з коментарем-причиною (не видалено, щоб зберегти посилання).
 
-«Оцінка, SP» — поле Story point estimate у Jira; «Факт, год» — worklog Jira на 10.12.2026. Задачі КТ і ТА залогували виконавиці; задачі СМ залоговано 10.12.2026 за правилом 1 SP = 1 год; у задачах ІТ worklog немає («—»); скасовані задачі СМ не логувались. Разом: оцінка 120 SP (КТ 31, ТА 24, ІТ 40, СМ 25); факт 48,5 год (КТ 19,5, ТА 9, СМ 20).
+«Оцінка, SP» — поле Story point estimate у Jira; «Факт, год» — worklog Jira на 10.12.2026. Задачі КТ, ТА і ІТ залогували виконавиці; задачі СМ залоговано 10.12.2026 за правилом 1 SP = 1 год; скасовані задачі КТ і СМ не логувались («—»). Разом: оцінка 120 SP (КТ 31, ТА 24, ІТ 40, СМ 25); факт 69,5 год (КТ 19,5, ТА 9, ІТ 21, СМ 20).
 
 Примітки до статусів на 10.12.2026:
 
