@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Звіт про якість «ШопЛайн» v2 — Команда С</title>
+<!-- Джерело для presentation.pdf (SCRUM-159). Усі числа — з quality-report.md (main, PR #126). -->
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #1d2433; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; padding: 48px 64px 40px; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #fff; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .num { position: absolute; right: 64px; bottom: 22px; font-size: 14px; color: #8a93a6; }
+  .src { position: absolute; left: 64px; bottom: 22px; font-size: 13px; color: #8a93a6; }
+  .kicker { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #5b6b8c; margin: 0 0 6px; }
+  h1 { font-size: 38px; margin: 0 0 22px; line-height: 1.15; }
+  h2 { font-size: 20px; margin: 0 0 10px; color: #33405c; }
+  p, li { font-size: 19px; line-height: 1.4; }
+  ul { margin: 0; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  table { border-collapse: collapse; font-size: 16px; }
+  th, td { border-bottom: 1px solid #dde2ec; padding: 6px 10px; text-align: left; }
+  th { color: #5b6b8c; font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .cols { display: flex; gap: 40px; }
+  .cols > div { flex: 1; }
+  .big { font-size: 56px; font-weight: 700; line-height: 1; }
+  .red { color: #b3261e; }
+  .green { color: #1e7a3c; }
+  .muted { color: #5b6b8c; }
+  .card { border: 1px solid #dde2ec; border-radius: 10px; padding: 18px 20px; }
+  .cards { display: flex; gap: 20px; }
+  .cards .card { flex: 1; }
+  .card .label { font-size: 16px; color: #5b6b8c; margin-top: 8px; line-height: 1.35; }
+  .verdict { display: inline-block; background: #b3261e; color: #fff; font-weight: 700; font-size: 30px; padding: 8px 22px; border-radius: 8px; margin-bottom: 22px; }
+  code { font-family: Menlo, Consolas, monospace; font-size: .88em; background: #f2f4f8; padding: 1px 5px; border-radius: 4px; }
+  pre { font-family: Menlo, Consolas, monospace; font-size: 15px; background: #f2f4f8; padding: 12px 14px; border-radius: 8px; margin: 0; }
+  blockquote { margin: 0; border-left: 4px solid #5b6b8c; padding: 10px 18px; background: #f5f7fb; font-size: 18px; line-height: 1.4; }
+  img { display: block; }
+  .title-slide { display: flex; flex-direction: column; justify-content: center; }
+  .title-slide h1 { font-size: 50px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="cols" style="align-items:center; height:100%">
+    <div>
+      <p class="kicker">Команда С · Спринт 5 «Регресія і звіт про якість»</p>
+      <h1 style="font-size:46px">Звіт про якість продукту «ШопЛайн», версія 2</h1>
+      <p class="muted">Інтернет-магазин інструменту: каталог, кошик, оформлення замовлення, програма лояльності.<br>
+      Обʼєкт тестування: публічний demo Toolshop і модуль бізнес-логіки <code>shopline-module</code> 1.0 → 2.0.</p>
+      <p class="muted">Семестр 12.09–03.12.2026 · Репозиторій <code>oleksandragorbonos-maker/tzap</code></p>
+    </div>
+    <div style="flex:.9">
+      <h2>Ротація ролей</h2>
+      <table>
+        <tr><th>ПІБ</th><th>С1</th><th>С2</th><th>С3</th><th>С4</th><th>С5</th></tr>
+        <tr><td>Горбонос Олександра</td><td>ІТ</td><td>СМ</td><td>КТ</td><td>ТА</td><td><b>СМ</b></td></tr>
+        <tr><td>Тимчак Анастасія</td><td>КТ</td><td>ТА</td><td>ІТ</td><td>СМ</td><td><b>КТ</b></td></tr>
+        <tr><td>Дрєпіна Анастасія</td><td>ТА</td><td>ІТ</td><td>СМ</td><td>КТ</td><td><b>ТА</b></td></tr>
+        <tr><td>Коротка Ксенія</td><td>СМ</td><td>КТ</td><td>ТА</td><td>ІТ</td><td><b>ІТ</b></td></tr>
+      </table>
+      <p class="muted" style="font-size:14px">КТ — керівник тестування, ТА — тест-аналітик, ІТ — інженер з тестування, СМ — скрам-майстер / рецензент. Джерело: <code>docs/team/charter.md</code></p>
+    </div>
+  </div>
+  <span class="num">1 / 10</span>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">Резюме</p>
+  <div class="verdict">Рішення: NO-GO</div>
+  <p style="margin-top:0">Версію 2 не рекомендовано до випуску. Рішення визначили три числа:</p>
+  <div class="cards" style="margin-top:14px">
+    <div class="card"><div class="big red">1</div><div class="label"><b>регресійний дефект</b> (К4, безумовний, поріг 0). #122: доставка для замовлення рівно на 1500.00 грн коштує 120.00 замість 0.00 (BL-60)</div></div>
+    <div class="card"><div class="big red">6</div><div class="label"><b>Failed через Major і вище</b> (К3, поріг 0): JUnit J-04 (#73), J-22 (#122), J-44 (#89); ручні TC-032 (#50), TC-036 (#59), TC-037 (#51)</div></div>
+    <div class="card"><div class="big red">1</div><div class="label"><b>відкритий Critical</b> (К1, поріг 0). #50: неавторизований відвідувач потрапляє на крок «Billing Address» (S-20)</div></div>
+  </div>
+  <div class="cards" style="margin-top:20px">
+    <div class="card"><b>Pass rate 76,9 %</b> <span class="muted">— 70 / (70 + 21) на 91 рядку журналу; поріг 90 %</span></div>
+    <div class="card"><b>Покриття вимог 87,8 %</b> <span class="muted">— 36 / 41; поріг 85 %, High 23 з 24</span></div>
+  </div>
+  <p class="muted" style="font-size:16px">Пороги зафіксовано 22.11.2026 (коміт <code>14de92c</code>), до першого прогону на v2, і після прогону не змінювались.</p>
+  <span class="src">Звіт, «Резюме», розд. 9</span><span class="num">2 / 10</span>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Спринт 1 · Продукт і процеси</p>
+  <h1>Ключовий процес — оформлення замовлення</h1>
+  <img src="attachments/fig1-01_order-processing.png" alt="BPMN «Оформлення замовлення»" style="width:100%; height:auto; border:1px solid #dde2ec; border-radius:6px">
+  <div class="cols" style="margin-top:20px">
+    <div>
+      <ul>
+        <li>Кошик → вхід або реєстрація → адреса → оплата → підтвердження; шлюзи XOR за даними, XOR за подіями, AND.</li>
+        <li>Ще 2 моделі: повернення товару, обробка звернення.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>Беклог: 12 user stories</b> (6 High, 6 Medium), кожна простежена до одного з 6 очікувань замовника.</li>
+        <li>Запит замовника: програма лояльності (бали, промокоди, знижка за обсяг, безкоштовна доставка від порога). US-08, US-09 → BL-60.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="src"><code>docs/sprint1/</code> · звіт, розд. 1</span><span class="num">3 / 10</span>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">Спринт 2 · Вимоги та їх аудит</p>
+  <h1>SRS 1.0 → 1.1: 36 дефектів вимог, 31 прийнято</h1>
+  <div class="cols">
+    <div style="flex:.6">
+      <p style="margin-top:0"><b>41 вимога</b> у SRS 1.1: F — 14, GUI — 11, BL — 7, NFR — 9; High — 24.</p>
+      <table>
+        <tr><th>Критерій</th><th class="n">Прийнято</th></tr>
+        <tr><td>Однозначність</td><td class="n">6</td></tr>
+        <tr><td>Повнота</td><td class="n">7</td></tr>
+        <tr><td>Несуперечливість</td><td class="n">6</td></tr>
+        <tr><td>Простежуваність</td><td class="n">3</td></tr>
+        <tr><td>Здійсненність</td><td class="n">4</td></tr>
+        <tr><td>Тестопридатність</td><td class="n">5</td></tr>
+        <tr><td><b>Разом</b></td><td class="n"><b>31</b></td></tr>
+      </table>
+      <p class="muted" style="font-size:15px">5 відхилено після обговорення (аркуш «Спірні»).</p>
+    </div>
+    <div>
+      <h2>Аудит указав на місця, де помилився й код</h2>
+      <div class="card" style="margin-bottom:14px">
+        <b>№ 12 · F-110 ↔ BL-60 · несуперечливість</b><br>
+        <span style="font-size:17px">F-110: безкоштовна доставка «від 2000 грн», BL-60: «від 1500 грн». У 1.1 — поріг 1500 після знижок. <span class="red">У v2 саме цю межу порушено — регресія #122.</span></span>
+      </div>
+      <div class="card">
+        <b>№ 17 · GUI-30 ↔ BL-10, BL-40 · несуперечливість</b><br>
+        <span style="font-size:17px">Поле «Quantity» приймає 0–100, модуль — лише 1–99. У 1.1 — діапазон 1–99. Далі: demo #52, #54; модуль #72 (100 приймалось — виправлено в v2).</span>
+      </div>
+    </div>
+  </div>
+  <span class="src"><code>docs/sprint2/</code> · звіт, розд. 2</span><span class="num">4 / 10</span>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">Спринти 2–3 · Стратегія і тест-кейси</p>
+  <h1>Що перевірили, а що — ні</h1>
+  <div class="cols">
+    <div>
+      <h2>Стратегія (план С2)</h2>
+      <table>
+        <tr><th></th><th class="n">так</th><th class="n">частково</th><th class="n">ні</th></tr>
+        <tr><td>7 рівнів</td><td class="n">2</td><td class="n">2</td><td class="n">3</td></tr>
+        <tr><td>15 застосовних типів</td><td class="n">3</td><td class="n">3</td><td class="n">9</td></tr>
+      </table>
+      <ul style="margin-top:14px">
+        <li>Так: модульне (JUnit) і системне (ручні кейси + WebDriver).</li>
+        <li>Ні: альфа, бета, UAT — немає пре-релізу й користувачів; навантаження на demo заборонене.</li>
+        <li>6 типів план позначив застосовними, але їх не виконано (API, обʼєм, надійність, відновлення, i18n, витоки памʼяті) — прогалина відносно плану.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>37 ручних кейсів (С3)</h2>
+      <ul>
+        <li>Класи еквівалентності й граничні значення: 23 позитивні, 14 негативні; High — 24.</li>
+        <li>Покривають 29 вимог: усі F і GUI; BL — через JUnit (модуль не інтегровано в demo).</li>
+        <li>Кожен кейс пройшов рецензію; рецензент ≠ автор.</li>
+      </ul>
+      <table style="margin-top:12px">
+        <tr><th>Перший прогін 28–29.10</th><th class="n">passed</th><th class="n">failed</th><th class="n">blocked</th></tr>
+        <tr><td>37 з 37</td><td class="n">21</td><td class="n">14</td><td class="n">2</td></tr>
+      </table>
+      <p class="muted" style="font-size:16px">PR = 21 / 35 = 60,0 %. Blocked — заблокований спільний акаунт demo, не дефект.</p>
+    </div>
+  </div>
+  <span class="src"><code>docs/sprint2/test-plan.md</code>, <code>docs/sprint3/test-cases.xlsx</code> · звіт, розд. 3–4</span><span class="num">5 / 10</span>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">Спринти 3–5 · Дефекти</p>
+  <h1>25 дефектів до регресії + 1 регресійний</h1>
+  <div class="cols">
+    <div style="flex:.75">
+      <table>
+        <tr><th>Severity</th><th class="n">demo</th><th class="n">модуль</th><th class="n">Разом</th></tr>
+        <tr><td>critical</td><td class="n">1</td><td class="n">0</td><td class="n">1</td></tr>
+        <tr><td>major</td><td class="n">3</td><td class="n">4</td><td class="n">7</td></tr>
+        <tr><td>normal</td><td class="n">0</td><td class="n">3</td><td class="n">3</td></tr>
+        <tr><td>minor</td><td class="n">11</td><td class="n">2</td><td class="n">13</td></tr>
+        <tr><td>trivial</td><td class="n">1</td><td class="n">0</td><td class="n">1</td></tr>
+        <tr><td><b>Разом</b></td><td class="n"><b>16</b></td><td class="n"><b>9</b></td><td class="n"><b>25</b></td></tr>
+      </table>
+      <p style="font-size:17px">+ <b>#122</b> (major, С5) — регресія BL-60.<br>Priority — P3 у всіх: жоден дефект не блокує виконання кейсів (табл. 4.13).</p>
+    </div>
+    <div>
+      <h2>Показовий дефект demo — #50 (critical)</h2>
+      <img src="../sprint3/attachments/BUG-50-1.png" alt="BUG-50-1" style="width:100%; height:auto; border:1px solid #dde2ec; border-radius:6px">
+      <p style="font-size:16px; margin-bottom:0">Після «Continue as Guest» відкривається крок 3 «Billing Address» без входу — порушено S-20 (High). Кейс TC-032; на v2 відтворено 25.11.2026. Severity не знижували, щоб пройти К1.</p>
+    </div>
+  </div>
+  <span class="src">GitHub Issues · звіт, розд. 5</span><span class="num">6 / 10</span>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">Спринт 4 · Автоматизація</p>
+  <h1>48 JUnit + 6 WebDriver на тих самих тестах для v1 і v2</h1>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Тип</th><th class="n">К-сть</th></tr>
+        <tr><td>JUnit тест-методи (бізнес-логіка)</td><td class="n">48</td></tr>
+        <tr><td>UI-сценарії Selenium WebDriver</td><td class="n">6</td></tr>
+        <tr><td>Сценарії Selenium IDE + Java-експорт</td><td class="n">2</td></tr>
+      </table>
+      <p style="font-size:17px">Норматив для 4 осіб (≥ 16 юніт, ≥ 6 UI) виконано. 48 методів = 140 запусків Surefire (+2 <code>ExampleTest</code> = 142).</p>
+      <p style="font-size:17px">Очікувані значення — з SRS 1.1, не з коду. <code>@Disabled</code> немає: тест на закладений дефект лишається червоним до виправлення (п. 4.9).</p>
+    </div>
+    <div>
+      <h2>Запуск</h2>
+<pre>cd code/modules/shopline/v2
+mvn -B clean test
+mvn -B test -DexcludedGroups=none \
+    -Dtest="*UiTest"</pre>
+      <table style="margin-top:16px">
+        <tr><th>Surefire</th><th class="n">run</th><th class="n">failures</th><th class="n">errors</th></tr>
+        <tr><td>v1 (С4)</td><td class="n">142</td><td class="n">28</td><td class="n">1</td></tr>
+        <tr><td>v2 (С5)</td><td class="n">142</td><td class="n">13</td><td class="n">1</td></tr>
+        <tr><td>UI, v1 і v2</td><td class="n">6</td><td class="n">0</td><td class="n">0</td></tr>
+      </table>
+      <p class="muted" style="font-size:15px">Кожен червоний запуск має дефект у коментарі тесту. Лог прогону на v2 — у репозиторії (PR #131).</p>
+    </div>
+  </div>
+  <span class="src"><code>qa-shopline/</code>, <code>docs/sprint4/</code> · звіт, розд. 6</span><span class="num">7 / 10</span>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Спринт 5 · Регресія</p>
+  <h1>Підсумок покращився, але регресію видно лише по тестах</h1>
+  <div class="cols">
+    <div style="flex:.8">
+      <h2>148 запусків, v1 → v2</h2>
+      <table>
+        <tr><td>Passed → Passed</td><td class="n">118</td></tr>
+        <tr><td>Failed → Passed (виправлено)</td><td class="n">16</td></tr>
+        <tr><td>Failed → Failed (не виправлено)</td><td class="n">13</td></tr>
+        <tr><td class="red"><b>Passed → Failed (регресія)</b></td><td class="n red"><b>1</b></td></tr>
+      </table>
+      <p style="font-size:17px">29 → 14 червоних виглядає як чисте покращення. Порівняння по класу + методу + індексу показує: <code>ShippingFeeTest</code> на v1 зелений, на v2 — 1 падіння.</p>
+      <p style="font-size:17px">Модуль: <span class="green"><b>4 Closed</b></span> (#72, #77, #81, #87), <span class="red"><b>5 Reopened</b></span> (#73, #74, #80, #88, #89) — код у цих місцях не змінювався.</p>
+    </div>
+    <div>
+      <h2>Регресійний дефект #122 (BL-60, major)</h2>
+      <table>
+        <tr><td>Тест</td><td><code>ShippingFeeTest[4]</code></td></tr>
+        <tr><td>Вхід</td><td><code>subtotalAfterDiscount = 1500.00</code></td></tr>
+        <tr><td>v1 → v2</td><td>Passed <code>0.00</code> → Failed <code>120.00</code></td></tr>
+        <tr><td>Причина</td><td><code>&gt;= 1500</code> змінено на <code>&gt; 1500</code> у <code>DiscountCalculator.shippingFee</code></td></tr>
+      </table>
+      <p style="font-size:17px">Журнал: 91 рядок (37 ручних + 48 JUnit + 6 WebDriver), Skipped 0. Ручні кейси виконували не їхні авторки.</p>
+    </div>
+  </div>
+  <span class="src"><code>surefire-comparison.md</code>, <code>regression-log.xlsx</code>, <code>defects-regression.md</code> · звіт, розд. 7</span><span class="num">8 / 10</span>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Спринт 5 · Матриця і метрики</p>
+  <h1>Матриця: 41 вимога × кейси × автотести × v2 × дефекти</h1>
+  <div class="cards">
+    <div class="card"><div class="big">87,8 %</div><div class="label"><b>C, покриття</b> = 36 / 41<br>High 23 / 24; непокриті — 5 NFR</div></div>
+    <div class="card"><div class="big">100 %</div><div class="label"><b>E, повнота</b> = (70 + 21) / 91<br>Blocked 0</div></div>
+    <div class="card"><div class="big red">76,9 %</div><div class="label"><b>PR</b> = 70 / (70 + 21)<br>v1 — 66,3 %; ручні — 64,9 %</div></div>
+    <div class="card"><div class="big">59,3 %</div><div class="label"><b>A, автоматизація</b> = 54 / 91</div></div>
+  </div>
+  <div class="cols" style="margin-top:22px">
+    <div>
+      <h2>Щільність дефектів D (на 10 вимог)</h2>
+      <table>
+        <tr><th>Розділ</th><th class="n">Дефектів</th><th class="n">Вимог</th><th class="n">D</th></tr>
+        <tr><td>F</td><td class="n">7</td><td class="n">14</td><td class="n">5,0</td></tr>
+        <tr><td>GUI</td><td class="n">5</td><td class="n">11</td><td class="n">4,5</td></tr>
+        <tr><td class="red"><b>BL</b></td><td class="n">10</td><td class="n">7</td><td class="n red"><b>14,3</b></td></tr>
+        <tr><td>NFR</td><td class="n">4</td><td class="n">9</td><td class="n">4,4</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Що з цього випливає</h2>
+      <ul>
+        <li>BL дефектніша за інші розділи майже втричі.</li>
+        <li>Низька D(NFR) оманлива: 5 з 9 NFR не тестувались.</li>
+        <li>Дефектів 26: <b>21 відкритий</b>, 5 закрито (19 %).</li>
+        <li>Ручні кейси дають 13 з 21 Failed — їх найцінніше автоматизувати.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="src"><code>traceability-matrix.xlsx</code> · звіт, розд. 8</span><span class="num">9 / 10</span>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">Висновок, рекомендації, ризики</p>
+  <h1>No-go: не виконано К1, К3, К4</h1>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Критерій</th><th>Факт</th><th></th></tr>
+        <tr><td>К1 · 0 Critical</td><td>1 (#50)</td><td class="red"><b>ні</b></td></tr>
+        <tr><td>К2 · покриття</td><td>87,8 %, High 23 / 23 перевірних</td><td class="green"><b>так</b></td></tr>
+        <tr><td>К3 · PR ≥ 90 %, 0 Failed Major+</td><td>76,9 %; 6</td><td class="red"><b>ні</b></td></tr>
+        <tr><td>К4 · 0 регресійних</td><td>1 (#122)</td><td class="red"><b>ні</b></td></tr>
+        <tr><td>К5 · 0 Blocked/Skipped</td><td>0 і 0</td><td class="green"><b>так</b></td></tr>
+      </table>
+      <h2 style="margin-top:16px">До випуску</h2>
+      <ul style="font-size:17px">
+        <li>Повернути <code>&gt;= 1500</code> у <code>shippingFee</code> (#122).</li>
+        <li>Виправити 5 Reopened: #73, #74, #80, #88, #89.</li>
+        <li>Закрити кроки 3–4 оформлення без входу (#50).</li>
+        <li>Ризик: P-10, P-20, U-10, D-10, D-20 не перевірено.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Що команда зробила б інакше</h2>
+      <blockquote>Ми чотири спринти поспіль фіксували в ретро одне й те саме — статуси в трекері відстають від зробленої роботи — і чотири рази ухвалювали рішення це виправити. Зробили б інакше: не ухвалювали б рішення, яке не має механізму перевірки; статус мав змінюватись тим самим рухом, що й коміт, а не окремою дією, про яку треба памʼятати.</blockquote>
+      <p class="muted" style="font-size:15px">Теза погоджена командою 10.12.2026 (ретро семестру, розд. 4).</p>
+    </div>
+  </div>
+  <span class="src">Звіт, розд. 9 · <code>retro-semester.md</code></span><span class="num">10 / 10</span>
+</section>
+
+</body>
+</html>
