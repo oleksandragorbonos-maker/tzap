@@ -12,6 +12,7 @@
   .slide { width: 1280px; height: 720px; padding: 48px 64px 40px; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #fff; }
   .slide:last-child { page-break-after: auto; break-after: auto; }
   .num { position: absolute; right: 64px; bottom: 22px; font-size: 14px; color: #8a93a6; }
+  .num .who { color: #5b6b8c; }
   .src { position: absolute; left: 64px; bottom: 22px; font-size: 13px; color: #8a93a6; }
   .kicker { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #5b6b8c; margin: 0 0 6px; }
   h1 { font-size: 38px; margin: 0 0 22px; line-height: 1.15; }
@@ -57,16 +58,16 @@
     <div style="flex:.9">
       <h2>Ротація ролей</h2>
       <table>
-        <tr><th>ПІБ</th><th>С1</th><th>С2</th><th>С3</th><th>С4</th><th>С5</th></tr>
-        <tr><td>Горбонос Олександра</td><td>ІТ</td><td>СМ</td><td>КТ</td><td>ТА</td><td><b>СМ</b></td></tr>
-        <tr><td>Тимчак Анастасія</td><td>КТ</td><td>ТА</td><td>ІТ</td><td>СМ</td><td><b>КТ</b></td></tr>
-        <tr><td>Дрєпіна Анастасія</td><td>ТА</td><td>ІТ</td><td>СМ</td><td>КТ</td><td><b>ТА</b></td></tr>
-        <tr><td>Коротка Ксенія</td><td>СМ</td><td>КТ</td><td>ТА</td><td>ІТ</td><td><b>ІТ</b></td></tr>
+        <tr><th>ПІБ</th><th>С1</th><th>С2</th><th>С3</th><th>С4</th><th>С5</th><th>Слайди</th></tr>
+        <tr><td>Горбонос Олександра</td><td>ІТ</td><td>СМ</td><td>КТ</td><td>ТА</td><td><b>СМ</b></td><td>3, 4, 6</td></tr>
+        <tr><td>Тимчак Анастасія</td><td>КТ</td><td>ТА</td><td>ІТ</td><td>СМ</td><td><b>КТ</b></td><td>1, 2, 10</td></tr>
+        <tr><td>Дрєпіна Анастасія</td><td>ТА</td><td>ІТ</td><td>СМ</td><td>КТ</td><td><b>ТА</b></td><td>5, 9</td></tr>
+        <tr><td>Коротка Ксенія</td><td>СМ</td><td>КТ</td><td>ТА</td><td>ІТ</td><td><b>ІТ</b></td><td>7, 8</td></tr>
       </table>
-      <p class="muted" style="font-size:14px">КТ — керівник тестування, ТА — тест-аналітик, ІТ — інженер з тестування, СМ — скрам-майстер / рецензент. Джерело: <code>docs/team/charter.md</code></p>
+      <p class="muted" style="font-size:14px">КТ — керівник тестування, ТА — тест-аналітик, ІТ — інженер з тестування, СМ — скрам-майстер / рецензент. Джерело ролей: <code>docs/team/charter.md</code>. «Слайди» — розподіл слайдів презентації між членами команди: хто відповідає за слайд (номер слайда і відповідальна — також унизу кожного слайда).</p>
     </div>
   </div>
-  <span class="num">1 / 10</span>
+  <span class="num"><span class="who">Тимчак А. (КТ)</span> · 1 / 10</span>
 </section>
 
 <!-- 2 -->
@@ -84,7 +85,7 @@
     <div class="card"><b>Покриття вимог 87,8 %</b> <span class="muted">— 36 / 41; поріг 85 %, High 23 з 24</span></div>
   </div>
   <p class="muted" style="font-size:16px">Пороги зафіксовано 22.11.2026 (коміт <code>14de92c</code>), до першого прогону на v2, і після прогону не змінювались.</p>
-  <span class="src">Звіт, «Резюме», розд. 9</span><span class="num">2 / 10</span>
+  <span class="src">Звіт, «Резюме», розд. 9</span><span class="num"><span class="who">Тимчак А. (КТ)</span> · 2 / 10</span>
 </section>
 
 <!-- 3 -->
@@ -106,7 +107,7 @@
       </ul>
     </div>
   </div>
-  <span class="src"><code>docs/sprint1/</code> · звіт, розд. 1</span><span class="num">3 / 10</span>
+  <span class="src"><code>docs/sprint1/</code> · звіт, розд. 1</span><span class="num"><span class="who">Горбонос О. (СМ)</span> · 3 / 10</span>
 </section>
 
 <!-- 4 -->
@@ -140,7 +141,7 @@
       </div>
     </div>
   </div>
-  <span class="src"><code>docs/sprint2/</code> · звіт, розд. 2</span><span class="num">4 / 10</span>
+  <span class="src"><code>docs/sprint2/</code> · звіт, розд. 2</span><span class="num"><span class="who">Горбонос О. (СМ)</span> · 4 / 10</span>
 </section>
 
 <!-- 5 -->
@@ -175,7 +176,7 @@
       <p class="muted" style="font-size:16px">PR = 21 / 35 = 60,0 %. Blocked — заблокований спільний акаунт demo, не дефект.</p>
     </div>
   </div>
-  <span class="src"><code>docs/sprint2/test-plan.md</code>, <code>docs/sprint3/test-cases.xlsx</code> · звіт, розд. 3–4</span><span class="num">5 / 10</span>
+  <span class="src"><code>docs/sprint2/test-plan.md</code>, <code>docs/sprint3/test-cases.xlsx</code> · звіт, розд. 3–4</span><span class="num"><span class="who">Дрєпіна А. (ТА)</span> · 5 / 10</span>
 </section>
 
 <!-- 6 -->
@@ -201,7 +202,7 @@
       <p style="font-size:16px; margin-bottom:0">Після «Continue as Guest» відкривається крок 3 «Billing Address» без входу — порушено S-20 (High). Кейс TC-032; на v2 відтворено 25.11.2026. Severity не знижували, щоб пройти К1.</p>
     </div>
   </div>
-  <span class="src">GitHub Issues · звіт, розд. 5</span><span class="num">6 / 10</span>
+  <span class="src">GitHub Issues · звіт, розд. 5</span><span class="num"><span class="who">Горбонос О. (СМ)</span> · 6 / 10</span>
 </section>
 
 <!-- 7 -->
@@ -234,7 +235,7 @@ mvn -B test -DexcludedGroups=none \
       <p class="muted" style="font-size:15px">Кожен червоний запуск має дефект у коментарі тесту. Лог прогону на v2 — у репозиторії (PR #131).</p>
     </div>
   </div>
-  <span class="src"><code>qa-shopline/</code>, <code>docs/sprint4/</code> · звіт, розд. 6</span><span class="num">7 / 10</span>
+  <span class="src"><code>qa-shopline/</code>, <code>docs/sprint4/</code> · звіт, розд. 6</span><span class="num"><span class="who">Коротка К. (ІТ)</span> · 7 / 10</span>
 </section>
 
 <!-- 8 -->
@@ -264,7 +265,7 @@ mvn -B test -DexcludedGroups=none \
       <p style="font-size:17px">Журнал: 91 рядок (37 ручних + 48 JUnit + 6 WebDriver), Skipped 0. Ручні кейси виконували не їхні авторки.</p>
     </div>
   </div>
-  <span class="src"><code>surefire-comparison.md</code>, <code>regression-log.xlsx</code>, <code>defects-regression.md</code> · звіт, розд. 7</span><span class="num">8 / 10</span>
+  <span class="src"><code>surefire-comparison.md</code>, <code>regression-log.xlsx</code>, <code>defects-regression.md</code> · звіт, розд. 7</span><span class="num"><span class="who">Коротка К. (ІТ)</span> · 8 / 10</span>
 </section>
 
 <!-- 9 -->
@@ -298,7 +299,7 @@ mvn -B test -DexcludedGroups=none \
       </ul>
     </div>
   </div>
-  <span class="src"><code>traceability-matrix.xlsx</code> · звіт, розд. 8</span><span class="num">9 / 10</span>
+  <span class="src"><code>traceability-matrix.xlsx</code> · звіт, розд. 8</span><span class="num"><span class="who">Дрєпіна А. (ТА)</span> · 9 / 10</span>
 </section>
 
 <!-- 10 -->
@@ -329,7 +330,7 @@ mvn -B test -DexcludedGroups=none \
       <p class="muted" style="font-size:15px">Теза погоджена командою 10.12.2026 (ретро семестру, розд. 4).</p>
     </div>
   </div>
-  <span class="src">Звіт, розд. 9 · <code>retro-semester.md</code></span><span class="num">10 / 10</span>
+  <span class="src">Звіт, розд. 9 · <code>retro-semester.md</code></span><span class="num"><span class="who">Тимчак А. (КТ)</span> · 10 / 10</span>
 </section>
 
 </body>
