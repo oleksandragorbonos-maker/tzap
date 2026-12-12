@@ -68,9 +68,9 @@ A = (48 JUnit + 6 WebDriver) / 91 · 100 % = 54 / 91 = **59,3 %**.
 
 ## 8.7. Відкриті та закриті дефекти
 
-**Формула:** Open = Open + New + Reopened; Closed = верифіковані (status:verified).
+**Формула:** Open = Open + New + Reopened; Closed = Closed (verified) + Closed (not reproducible).
 
-- Closed: **5** (#65, #72, #77, #81, #87).
+- Closed: **5** — 4 Closed (verified): #72, #77, #81, #87; 1 Closed (not reproducible): #65.
 - Open (разом): **21** = 16 Open/New + 5 Reopened (#73, #74, #80, #88, #89).
 - Регресійних (виникли у v2): **1** (#122, New).
 
